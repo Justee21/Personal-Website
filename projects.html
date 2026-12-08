@@ -36,6 +36,18 @@ textarea:focus{outline:2px solid #000000;outline-offset:2px}
 
 <div style="display: flex; flex-direction: column; gap: 52px">
 
+<article id="interaction-model">
+<h2 style="margin: 0; font-size: 15px; line-height: 1.6; font-weight: 400">Interaction model</h2>
+<div style="color: #6b6b6b; margin-bottom: 8px">Qwen3.6 · LoRA · Tinker · Dec 2026</div>
+<p style="margin: 0 0 12px; color: #333333">A text-based interaction model that learns when to speak, look things up, and react as you type.</p>
+<button type="button" id="im-open" aria-expanded="false" aria-controls="im-demo" style="min-height: 40px; padding: 4px 0; border: 0; background: none; color: #000000; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px">Watch demo</button>
+<div id="im-demo" hidden>
+<video id="im-video" src="uploads/interaction-model-demo.mp4" muted loop playsinline preload="none" aria-label="Demo: the model stays idle while someone writes, looks up a fact mid-sentence, reacts to venting, and underlines dates on request" style="width: 100%; display: block; border: 1px solid #e5e5e1; border-radius: 4px"></video>
+<button type="button" id="im-close" data-btn="1" style="min-height: 32px; margin-top: 6px; padding: 4px 0; border: 0; background: none; color: #6b6b6b; font: inherit; cursor: pointer">Close</button>
+</div>
+<div style="margin-top: 12px"><a data-line="1" href="https://github.com/ericyenn/interaction-model" target="_blank" rel="noopener">Code</a></div>
+</article>
+
 <article id="chess">
 <h2 style="margin: 0; font-size: 15px; line-height: 1.6; font-weight: 400">Chess bot</h2>
 <div style="color: #6b6b6b; margin-bottom: 8px">Maia 3 · PyTorch · Nov 2026</div>
@@ -180,6 +192,29 @@ resetBtn.addEventListener('click', function () {
   box.value = DEFAULT; out.textContent = ''; lead.textContent = ''; say(''); setBar(-1); result.hidden = true;
 });
 });
+</script>
+<script>
+(function () {
+  var open = document.getElementById('im-open');
+  var demo = document.getElementById('im-demo');
+  var video = document.getElementById('im-video');
+  var close = document.getElementById('im-close');
+  open.addEventListener('click', function () {
+    demo.hidden = false;
+    open.hidden = true;
+    open.setAttribute('aria-expanded', 'true');
+    video.currentTime = 0;
+    video.play().catch(function () {});
+    close.focus();
+  });
+  close.addEventListener('click', function () {
+    video.pause();
+    demo.hidden = true;
+    open.hidden = false;
+    open.setAttribute('aria-expanded', 'false');
+    open.focus();
+  });
+})();
 </script>
 <script>
 (function () {
